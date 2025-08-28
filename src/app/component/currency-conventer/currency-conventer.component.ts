@@ -60,8 +60,8 @@ export class CurrencyConventerComponent implements OnInit {
   ngOnInit(): void {
     this.searchControl.valueChanges
       .pipe(
-        debounceTime(500), // wait 500ms after user stops typing
-        distinctUntilChanged(), // only call if value actually changes
+        debounceTime(1000),
+        distinctUntilChanged(),
         takeUntil(this.destroy$)
       )
       .subscribe((value: any) => {
@@ -71,7 +71,18 @@ export class CurrencyConventerComponent implements OnInit {
       });
   }
 
+  limitInput(event: any) {
+    const value = event.target.value;
+    if (value.length > 15) {
+      event.target.value = value.slice(0, 15);
+      this.searchControl.setValue(event.target.value);
+    }
+  }
+
   convert(): void {
+    if (this.loading) {
+    return;
+    }
     try {
       const rawAmount = this.searchControl.value;
       const amount = parseFloat(rawAmount);

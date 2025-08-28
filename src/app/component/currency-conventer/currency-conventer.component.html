@@ -61,6 +61,7 @@
         [formControl]="searchControl"
         class="form-control form-control-lg"
         placeholder="Enter amount"
+        (input)="limitInput($event)"
       />
     </div>
     <div class="col-md-2 text-center">
