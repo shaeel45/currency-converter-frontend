@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h4 class="mb-3">Conversion History</h4>
+
+  <table mat-table [dataSource]="history" class="mat-elevation-z8 w-100">
+    <ng-container matColumnDef="conversion">
+      <th mat-header-cell *matHeaderCellDef>From → To</th>
+      <td mat-cell *matCellDef="let h">
+        <strong>{{ h.amount }}</strong> {{ h.from }} → {{ h.to }}
+        <strong>{{ h.converted }}</strong>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="rate">
+      <th mat-header-cell *matHeaderCellDef>Rate</th>
+      <td mat-cell *matCellDef="let h">{{ h.rate }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let h">{{ h.date }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</div>
