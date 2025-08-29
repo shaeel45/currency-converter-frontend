@@ -55,6 +55,7 @@
 
   <div class="row mb-3">
     <div class="col-md-5">
+      <span>{{ fromCurrency }}</span>
       <input
         type="number"
         [formControl]="searchControl"
@@ -66,6 +67,7 @@
       <span class="fs-4">=</span>
     </div>
     <div class="col-md-5">
+      <span>{{ toCurrency }}</span>
       <input
         type="text"
         [value]="result"
@@ -102,7 +104,7 @@
 
   <div class="mt-4 text-center">
     <h5>
-      {{ amount }} {{ fromCurrency }} = <b>{{ result }}</b> {{ toCurrency }}
+      {{ searchControl.value }} {{ fromCurrency }} = <b>{{ result }}</b> {{ toCurrency }}
     </h5>
   </div>
 </div>
