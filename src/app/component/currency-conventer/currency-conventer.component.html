@@ -17,7 +17,7 @@
         </span>
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>From</mat-label>
-          <mat-select [(value)]="fromCurrency">
+          <mat-select [(value)]="fromCurrency" (selectionChange)="onCurrencyChange()">
             <mat-option *ngFor="let c of currencies" [value]="c.code">
               {{ c.code }} - {{ c.name }}
             </mat-option>
@@ -43,7 +43,7 @@
         </span>
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>To</mat-label>
-          <mat-select [(value)]="toCurrency">
+          <mat-select [(value)]="toCurrency" (selectionChange)="onCurrencyChange()">
             <mat-option *ngFor="let c of currencies" [value]="c.code">
               {{ c.code }} - {{ c.name }}
             </mat-option>

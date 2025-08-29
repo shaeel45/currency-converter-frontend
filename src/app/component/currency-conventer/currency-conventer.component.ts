@@ -74,28 +74,28 @@ export class CurrencyConventerComponent implements OnInit {
   convert(): void {
     try {
       const rawAmount = this.searchControl.value;
-    const amount = parseFloat(rawAmount);
+      const amount = parseFloat(rawAmount);
 
-    if (isNaN(amount) || amount <= 0) {
-      this.result = 0;
-      return;
-    }
+      if (isNaN(amount) || amount <= 0) {
+        this.result = 0;
+        return;
+      }
 
-    this.loading = true;
+      this.loading = true;
 
-    this.currencyService
-      .convertCurrency(this.fromCurrency, this.toCurrency, amount)
-      .subscribe(
-        (res: any) => {
-          this.result = res.converted;
-          this.saveHistory(res);
-          this.loading = false;
-        },
-        () => {
-          this.loading = false;
-          this.result = 0;
-        }
-      );
+      this.currencyService
+        .convertCurrency(this.fromCurrency, this.toCurrency, amount)
+        .subscribe(
+          (res: any) => {
+            this.result = res.converted;
+            this.saveHistory(res);
+            this.loading = false;
+          },
+          () => {
+            this.loading = false;
+            this.result = 0;
+          }
+        );
     } catch (error) {
       console.error('Conversion error:', error);
       this.loading = false;
@@ -112,11 +112,21 @@ export class CurrencyConventerComponent implements OnInit {
 
   setFromCurrency(code: string): void {
     this.fromCurrency = code;
-    this.convert();
+    if (this.searchControl.value) {
+      this.convert();
+    }
   }
 
   setToCurrency(code: string): void {
     this.toCurrency = code;
-    this.convert();
+    if (this.searchControl.value) {
+      this.convert();
+    }
+  }
+
+  onCurrencyChange() {
+    if (this.searchControl.value) {
+      this.convert();
+    }
   }
 }
